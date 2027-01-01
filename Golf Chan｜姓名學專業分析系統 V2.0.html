@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101412">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GC 姓名學">
+<meta name="description" content="Golf Chan 姓名學專業分析系統，五格數理、三才五行、姓名比較及筆畫篩選。">
+<title>Golf Chan｜姓名學專業分析系統 V2.0</title>
+<style>
+:root{
+  --bg:#0b100e;--panel:#151d19;--panel2:#1c2821;--gold:#e5c58d;
+  --dim:#a9b6ac;--text:#f1eee7;--line:#344138;--green:#a4d9b2;
+  --red:#f0a398;--blue:#91cbe5;--radius:20px
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif}
+button,input,select,textarea{font:inherit;max-width:100%}
+button{cursor:pointer;border:1px solid var(--line);color:var(--text);background:#213027;border-radius:12px;padding:10px 16px;min-height:46px;transition:background .2s,transform .2s}
+button:hover{background:#34483b}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input,textarea,select{min-height:48px;font-size:16px;border-radius:12px;padding:12px;background:#0d1511;color:var(--text);border:1px solid #405347;width:100%;min-width:0}
+input::placeholder,textarea::placeholder{color:#86968c}
+input[type=checkbox]{width:21px;height:21px;min-height:21px;accent-color:#d7b477;flex-shrink:0}
+textarea{resize:vertical;min-height:100px}
+label{display:block;margin:0 0 6px;font-size:14px;color:#d2dbd4}
+h1,h2,h3,p{margin:0}
+h1,h2,.serif{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}
+h2{font-size:22px;letter-spacing:2px;font-weight:500}
+h3{font-size:16px;color:var(--gold);font-weight:500}
+small,.small{font-size:13px;color:var(--dim)}
+a{color:var(--gold)}
+.gold{color:var(--gold)}
+.green{color:var(--green)}
+.danger{color:var(--red)}
+.muted{color:var(--dim)}
+.center{text-align:center}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#0e1511}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:16px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{width:46px;height:46px}
+.brand b{display:block;font:19px Georgia,serif;letter-spacing:3px;color:var(--gold)}
+.brand small{font-size:10px;letter-spacing:2.6px}
+.version{border:1px solid #6e593a;border-radius:30px;padding:5px 12px;color:var(--gold);font-size:11px;letter-spacing:1px}
+.hero{position:relative;text-align:center;overflow:hidden;padding:48px 10px 40px;background:radial-gradient(ellipse at top,#294031 0%,#142119 45%,transparent 76%)}
+.hero>*:not(svg){position:relative}
+.mandala{position:absolute;width:340px;height:340px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.17;pointer-events:none}
+.eyebrow{font:11px Georgia,serif;letter-spacing:4px;color:var(--gold)}
+h1{font-size:clamp(29px,5vw,45px);font-weight:500;letter-spacing:5px;margin:13px 0;color:#f6dfb2;line-height:1.5}
+.hero p{letter-spacing:3px;font-size:14px;color:#bacabc}
+.seal{display:inline-block;border:1px solid #ab5f4b;padding:2px 10px;border-radius:4px;font:14px/1.7 serif;letter-spacing:4px;color:#e8a38c;margin-top:15px}
+.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:#101813;border:1px solid var(--line);border-radius:18px;padding:6px;margin:0 0 22px}
+.nav button{min-width:0;font-size:14px;background:none;border:1px solid transparent;color:var(--dim);padding:10px 3px}
+.nav button.active{color:var(--gold);background:#293b2f;border-color:#485740}
+.nav b{display:block;font:19px Georgia,serif;line-height:1.25;margin-bottom:4px}
+.card{background:linear-gradient(145deg,#1a251e,#131b16);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px;box-shadow:0 12px 40px #0002;min-width:0}
+.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.head h2:before{content:"";display:inline-block;height:19px;width:3px;background:var(--gold);border-radius:2px;margin-right:11px;vertical-align:-2px}
+.link{background:transparent;border:0;color:var(--gold);padding:5px 7px}
+.primary{background:linear-gradient(115deg,#edd3a0,#c19a5d);color:#172219;border:0;font-weight:700}
+.primary:hover{background:#f1d9ab}
+.big{width:100%;min-height:56px;font-size:17px;letter-spacing:3px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.buttons>*{flex:1 1 130px;min-width:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols>*{min-width:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields>*{min-width:0}
+.nameinput{text-align:center;letter-spacing:5px;font-size:25px;padding:16px 8px}
+.notice{padding:14px 16px;border-radius:12px;background:#272c20;color:#dbcca7;font-size:13px;border:1px solid #4a4b32;margin:15px 0;overflow-wrap:anywhere}
+.error{color:var(--red);font-size:14px;margin:12px 0}
+.check{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:14px}
+.strokes{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:13px 0}
+.stroke{text-align:center;padding:13px 9px;border:1px solid var(--line);border-radius:15px;background:#0f1812}
+.stroke b{display:block;font:35px "Songti TC",serif;color:var(--gold);margin:6px 0 12px}
+.stroke input{text-align:center;font-size:20px;padding:8px}
+.stroke small{display:block;font-size:11px;margin-top:6px}
+.summary{background:radial-gradient(ellipse at top,#344938,#1d3024 45%,#121d17);border-color:#6b5938}
+.scorewrap{display:flex;justify-content:space-around;align-items:center;gap:20px;flex-wrap:wrap}
+.resultname{font-size:clamp(32px,7vw,54px);letter-spacing:7px;color:#f1d8a7;margin:14px 0;overflow-wrap:anywhere}
+.ring{width:150px;height:150px;border-radius:50%;padding:7px;flex-shrink:0}
+.ringin{background:#15251a;width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ringin b{font:48px Georgia,serif;color:var(--gold);line-height:1.1}
+.pill{display:inline-block;font-size:13px;color:#d2e3d6;background:#2d4033;border-radius:30px;padding:4px 12px;margin:3px}
+.grids{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.griditem{text-align:center;background:#0f1812;padding:17px 4px;border-radius:15px;border:1px solid var(--line);min-width:0}
+.griditem:nth-child(2){border-color:#a78a55;background:#282f22}
+.num{font:36px Georgia,serif;color:var(--gold);margin:8px 0}
+.badge{display:inline-block;padding:4px 8px;font-size:12px;border-radius:7px;margin-top:8px}
+.good{background:#1a3b2a;color:#a9e5ba}
+.bad{background:#432a25;color:#f6b2a4}
+.mixed{background:#40351f;color:#ebcb8c}
+.neutral{background:#293a3c;color:#b3dcea}
+.trinity{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0}
+.orb{width:79px;height:79px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;font:34px serif;box-shadow:inset 0 0 25px #ffffff08}
+.orbwrap{text-align:center}
+.orbwrap small{display:block;margin-top:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}
+.row:last-child{border-bottom:0}
+.row>*{min-width:0;overflow-wrap:anywhere}
+.barrow{display:grid;grid-template-columns:26px 1fr 76px;align-items:center;gap:12px;margin:15px 0}
+.track{height:10px;border-radius:20px;background:#0a120d;overflow:hidden}
+.fill{height:100%;border-radius:20px}
+.detail{padding:17px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.detail:last-child{border-bottom:0}
+.detail p{font-size:14px;color:#cad6cb;margin-top:6px;white-space:pre-line}
+.formula{background:#0d1610;padding:16px;border-radius:12px;border:1px solid var(--line);white-space:pre-line;overflow-wrap:anywhere;font-size:14px;line-height:2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:#101a13;border:1px solid var(--line);padding:14px 7px;text-align:center;border-radius:14px}
+.stat b{display:block;color:var(--gold);font:27px Georgia,serif;margin-bottom:5px}
+.empty{padding:34px 12px;text-align:center;color:var(--dim)}
+.tablebox{overflow-x:auto;max-width:100%;margin:15px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--gold);background:#1c2a20;font-weight:500}
+td button{padding:7px 12px;font-size:13px}
+.historyitem{border-bottom:1px solid var(--line);padding:18px 0}
+.historyitem strong{font-size:23px;color:var(--gold);letter-spacing:3px}
+.historyitem:last-child{border:0}
+.rulegrid{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:16px 0}
+.rulegrid button{padding:6px 2px;min-width:0;min-height:50px;font-size:16px;border:1px solid transparent}
+.rulegrid button.selected{border-color:var(--gold);outline:1px solid var(--gold)}
+.rulegrid small{font-size:10px;display:block;color:inherit}
+.editbox{background:#0e1811;border-radius:15px;border:1px solid var(--line);padding:17px;margin:15px 0}
+.editbox label{margin-top:10px}
+.editbox label:first-child{margin-top:0}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;color:var(--gold);font-size:16px;min-height:38px}
+details p{font-size:14px;margin-top:8px;color:#c4d2c7}
+.chip{display:inline-block;background:#26382c;border-radius:8px;padding:6px 11px;margin:4px;font-size:14px}
+#reportPreview{display:block;width:100%;max-width:580px;border-radius:12px;margin:15px auto}
+#reportText{min-height:260px;margin-top:14px}
+.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;background:#ead1a1;color:#182419;padding:13px 20px;border-radius:14px;max-width:90%;width:max-content;box-shadow:0 10px 40px #0008;font-size:14px}
+footer{padding:25px 0 calc(35px + env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:12px}
+footer b{display:block;font:16px Georgia,serif;color:var(--gold);letter-spacing:4px;margin:8px 0}
+@media(max-width:720px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .card{padding:17px;border-radius:17px}
+  .nav{grid-template-columns:repeat(3,1fr);gap:4px}
+  .nav button{font-size:14px;padding:10px 3px}
+  .nav b{font-size:15px}
+  .hero{padding:35px 5px 28px}
+  .hero p{font-size:12px;letter-spacing:2px}
+  .brand b{font-size:16px}
+  .brand small{letter-spacing:1.4px}
+  .brand svg{width:40px;height:40px}
+  .version{font-size:10px;padding:4px 8px}
+  .cols{display:block}
+  .fields{gap:10px}
+  .strokes{grid-template-columns:repeat(2,1fr)}
+  .grids{grid-template-columns:repeat(6,1fr);gap:8px}
+  .griditem{grid-column:span 2}
+  .griditem:nth-child(n+4){grid-column:span 3}
+  .num{font-size:32px}
+  .ring{width:125px;height:125px}
+  .ringin b{font-size:40px}
+  .orb{width:65px;height:65px;font-size:28px}
+  .trinity{gap:8px}
+  .head h2{font-size:20px}
+  .rulegrid{grid-template-columns:repeat(6,1fr)}
+  .buttons button{font-size:14px;padding:10px}
+  .scorewrap{gap:17px}
+  .stat b{font-size:24px}
+}
+@media(max-width:360px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .card{padding:13px}
+  .brand b{letter-spacing:2px}
+  .orb{width:55px;height:55px}
+  .rulegrid{grid-template-columns:repeat(5,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  :root{--gold:#604914;--text:#111;--dim:#444;--line:#ccc}
+  body,.card,.griditem,.notice,.pill,.formula,.stat,.ringin{background:#fff!important;color:#111!important;box-shadow:none}
+  header,.hero,.nav,footer,#inputCard,#shareCard,.toast,.noprint,section:not(#analysis){display:none!important}
+  #analysis,#results{display:block!important}
+  .card{break-inside:avoid;margin:8px 0;padding:12px;border:1px solid #bbb}
+  .cols{display:block}
+  .badge,.detail p,.griditem,.orb,.resultname,.gold,.green,.danger,.small{color:#111!important}
+  .fill,.ring{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .track{background:#eee}
+  body{font-size:12px}
+  .wrap{max-width:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <svg viewBox="0 0 50 50" role="img" aria-label="Golf Chan">
+        <path d="M25 2 42 8 48 25 42 42 25 48 8 42 2 25 8 8Z" fill="none" stroke="#d5b477" stroke-width="1.3"/>
+        <circle cx="25" cy="25" r="18" fill="none" stroke="#d5b477" opacity=".5"/>
+        <path d="M25 3V9M25 41V47M3 25H9M41 25H47" stroke="#d5b477"/>
+        <text x="25" y="31" text-anchor="middle" font-family="Georgia" font-size="19" fill="#e5c58d">GC</text>
+      </svg>
+      <div><b>GOLF CHAN</b><small>NAME ANALYSIS</small></div>
+    </div>
+    <span class="version">PRO · V2.0</span>
+  </div>
+</header>
+<div class="hero">
+  <svg class="mandala" viewBox="0 0 340 340" aria-hidden="true">
+    <g stroke="#dfbf82" fill="none">
+      <circle cx="170" cy="170" r="155"/>
+      <circle cx="170" cy="170" r="145"/>
+      <circle cx="170" cy="170" r="115"/>
+      <circle cx="170" cy="170" r="92"/>
+      <path d="M170 15 317 122 261 295 79 295 23 122Z"/>
+      <path d="M170 15 261 295 23 122 317 122 79 295Z"/>
+      <path d="M170 15V325M15 170H325M60 60 280 280M60 280 280 60"/>
+      <path d="M170 55 251 89 285 170 251 251 170 285 89 251 55 170 89 89Z"/>
+    </g>
+  </svg>
+  <div class="eyebrow">PROFESSIONAL EDITION</div>
+  <h1>姓名學專業分析</h1>
+  <p>五格數理 · 三才配置 · 陰陽五行</p>
+  <span class="seal">姓名藏象</span>
+</div>
+<main class="wrap">
+  <nav class="nav" aria-label="主要功能">
+    <button data-page="analysis" class="active" aria-pressed="true"><b>01</b>姓名分析</button>
+    <button data-page="compare" aria-pressed="false"><b>02</b>姓名比較</button>
+    <button data-page="finder" aria-pressed="false"><b>03</b>改名篩選</button>
+    <button data-page="library" aria-pressed="false"><b>04</b>數理字庫</button>
+    <button data-page="history" aria-pressed="false"><b>05</b>分析紀錄</button>
+    <button data-page="settings" aria-pressed="false"><b>06</b>專業設定</button>
+  </nav>
+  <section id="analysis">
+    <form class="card" id="inputCard" novalidate>
+      <div class="head"><h2>輸入姓名</h2><button class="link" type="button" id="demo">載入示範 →</button></div>
+      <div class="fields">
+        <div><label for="surname">姓氏／複姓</label><input class="nameinput" id="surname" placeholder="陳" autocomplete="off"></div>
+        <div><label for="given">名字</label><input class="nameinput" id="given" placeholder="志明" autocomplete="off"></div>
+      </div>
+      <div class="notice">請輸入繁體中文姓名。姓氏及名字各支援一至兩個漢字。內置筆畫並非完整康熙字典，請按指定流派核對。</div>
+      <div id="strokeArea" hidden>
+        <h3>姓名筆畫確認</h3>
+        <div class="strokes" id="strokeFields"></div>
+        <p class="small">可以直接修正筆畫，未收錄的字必須手動輸入。</p>
+        <button type="button" id="remember" class="link">將目前筆畫加入自訂字庫</button>
+      </div>
+      <div class="error" id="error" role="alert"></div>
+      <button type="submit" class="primary big">開始專業分析</button>
+      <div class="buttons">
+        <button type="button" id="clear">清除輸入</button>
+        <button type="button" id="rulesBtn">查看分析規則</button>
+      </div>
+      <p class="small center" style="margin-top:14px">本機運算 · 不自動儲存姓名 · 無需登入</p>
+    </form>
+    <div id="results" hidden>
+      <div class="card summary">
+        <div class="eyebrow center">GOLF CHAN · PROFESSIONAL REPORT</div>
+        <div class="scorewrap" style="margin-top:20px">
+          <div class="center">
+            <h2 class="resultname" id="resultName"></h2>
+            <div id="resultMeta"></div>
+            <p class="small" style="margin-top:10px" id="resultTime"></p>
+          </div>
+          <div class="ring" id="scoreRing"><div class="ringin"><b id="score"></b><small>規則參考分</small></div></div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <p class="small center">分數只是自訂數理分類的加權結果，並非姓名品質或人生運勢的科學評估。</p>
+      </div>
+      <div class="card">
+        <div class="head"><h2>五格數理</h2><small>五格剖象法</small></div>
+        <div class="grids" id="fiveGrids"></div>
+        <div class="notice" id="gridSummary"></div>
+        <div id="scoreDetails" class="formula"></div>
+      </div>
+      <div class="cols">
+        <div class="card">
+          <div class="head"><h2>三才配置</h2></div>
+          <div class="trinity" id="trinity"></div>
+          <div id="relations"></div>
+          <div class="notice" id="triNote"></div>
+        </div>
+        <div class="card">
+          <div class="head"><h2>五行分布</h2></div>
+          <div id="distribution"></div>
+          <p class="small">以五格數理為統計基礎，不等同八字五行，不能據此判定八字缺失。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="head"><h2>陰陽配置</h2><small>奇數屬陽 · 偶數屬陰</small></div>
+        <div id="yinYang"></div>
+      </div>
+      <div class="card">
+        <div class="head"><h2>五格專業解讀</h2></div>
+        <div id="details"></div>
+      </div>
+      <div class="card">
+        <div class="head"><h2>計算過程</h2></div>
+        <div class="formula" id="computation"></div>
+        <div class="notice">本系統採用傳統文化規則及可修改示例分類。姓名學未獲可靠科學證據證明可預測人生，請作文化研究及娛樂參考。</div>
+      </div>
+      <div class="card" id="shareCard">
+        <div class="head"><h2>管理及分享報告</h2></div>
+        <div class="buttons">
+          <button class="primary" id="save">儲存分析紀錄</button>
+          <button class="primary" id="addCompare">加入姓名比較</button>
+        </div>
+        <div class="buttons">
+          <button id="useFinder">使用此姓氏改名</button>
+          <button id="again">重新分析</button>
+        </div>
+        <label class="check"><input type="checkbox" id="anonymous">文字及圖片分享時隱藏姓名</label>
+        <div class="buttons">
+          <button id="copy">複製報告</button>
+          <button id="whatsapp">WhatsApp 分享</button>
+          <button id="nativeShare">手機原生分享</button>
+          <button id="png">下載 PNG 報告</button>
+          <button id="print">列印／另存 PDF</button>
+        </div>
+        <p class="small" style="margin-top:12px">列印保留姓名。分享可能包含自訂解讀，請先核對是否有私人資料。</p>
+        <textarea id="reportText" readonly hidden aria-label="可複製報告內容"></textarea>
+        <img id="reportPreview" hidden alt="分析報告圖片，可長按嘗試儲存">
+      </div>
+    </div>
+  </section>
+  <section id="compare" hidden>
+    <div class="card">
+      <div class="head"><h2>姓名比較中心</h2><button class="link" id="addName">＋ 新增姓名</button></div>
+      <p class="small">先分析不同姓名，再按「加入姓名比較」。支援最多8個姓名，以相同的本機設定重新計算。</p>
+      <div id="compareStats" class="stats"></div>
+      <div class="fields">
+        <div><label for="compareSort">排列方式</label><select id="compareSort"><option value="score">參考分由高至低</option><option value="total">總格由小至大</option><option value="order">加入次序</option></select></div>
+        <div><label>&nbsp;</label><button style="width:100%" id="clearCompare" class="danger">清除比較</button></div>
+      </div>
+      <div id="compareList"></div>
+      <div class="buttons">
+        <button id="compareExport">匯出比較 CSV</button>
+        <button id="compareCopy">複製比較結果</button>
+      </div>
+      <textarea id="compareText" readonly hidden aria-label="姓名比較文字"></textarea>
+      <div class="notice">比較清單只存在目前頁面，重新整理後會清除。分數排名不等同真實人生好壞。</div>
+    </div>
+  </section>
+  <section id="finder" hidden>
+    <div class="card">
+      <div class="head"><h2>改名筆畫篩選</h2><button class="link" id="finderDemo">示範</button></div>
+      <p class="small">保留姓氏，按你選擇的筆畫範圍及數理分類搜尋候選組合。</p>
+      <div class="fields" style="margin-top:16px">
+        <div><label for="findSurname">姓氏／複姓</label><input id="findSurname" placeholder="陳"></div>
+        <div><label for="findStrokes">姓氏筆畫（逗號分隔）</label><input id="findStrokes" placeholder="16 或 15,17"></div>
+        <div><label for="findLength">名字字數</label><select id="findLength"><option value="2">雙名</option><option value="1">單名</option></select></div>
+        <div><label for="findMinScore">最低參考分</label><input type="number" id="findMinScore" min="0" max="100" value="80" inputmode="numeric"></div>
+        <div><label for="findMin">每字最少筆畫</label><input type="number" id="findMin" min="1" max="64" value="3" inputmode="numeric"></div>
+        <div><label for="findMax">每字最多筆畫</label><input type="number" id="findMax" min="1" max="64" value="20" inputmode="numeric"></div>
+      </div>
+      <label class="check"><input id="onlyGood" type="checkbox">人格、地格及總格均須為「吉」</label>
+      <label class="check"><input id="noBad" type="checkbox">排除任何一格屬「凶」的組合</label>
+      <div class="error" id="findError" role="alert"></div>
+      <button class="primary big" id="findBtn">搜尋候選筆畫</button>
+      <div class="notice">篩選只根據筆畫數字，不代表實際名字的讀音、字義、生肖或八字適合程度。請自行核對候選漢字的字義及筆畫。</div>
+      <div id="findResults"></div>
+    </div>
+  </section>
+  <section id="library" hidden>
+    <div class="card">
+      <div class="head"><h2>姓名筆畫字庫</h2><small id="dictCount"></small></div>
+      <div class="fields">
+        <div><label for="dictChar">查詢漢字</label><input id="dictChar" placeholder="陳"></div>
+        <div><label for="dictStroke">筆畫數</label><input type="number" inputmode="numeric" min="1" max="64" id="dictStroke" placeholder="16"></div>
+      </div>
+      <p class="small" id="dictStatus" style="margin-top:9px"></p>
+      <div class="buttons">
+        <button id="dictLookup">查詢筆畫</button>
+        <button class="primary" id="dictSave">儲存自訂筆畫</button>
+        <button class="danger" id="dictDelete">移除自訂值</button>
+      </div>
+      <details>
+        <summary>批量匯入筆畫資料</summary>
+        <p>每行一個漢字及數字，以逗號或空格分隔。已有自訂值將按相同漢字更新。</p>
+        <textarea id="dictBulk" placeholder="陳,16&#10;志,7&#10;明,8" maxlength="150000"></textarea>
+        <button id="dictImport" class="primary">驗證及匯入字庫</button>
+      </details>
+      <details>
+        <summary>查看已自訂的筆畫</summary>
+        <div id="customChars"></div>
+      </details>
+    </div>
+    <div class="card">
+      <div class="head"><h2>81數理管理</h2><small>本機設定</small></div>
+      <p class="small">點選數字查看或修改吉凶分類及解釋。未修改部分沿用V1.0示例分類。</p>
+      <div class="rulegrid" id="numberGrid"></div>
+      <div class="editbox">
+        <h3 id="numberTitle"></h3>
+        <label for="numberClass">數理分類</label>
+        <select id="numberClass"><option>吉</option><option>吉凶參半</option><option>凶</option><option>未分類</option></select>
+        <label for="numberNote">專業解釋／原文備註</label>
+        <textarea id="numberNote" maxlength="3000" placeholder="輸入你所採用流派的數理解釋"></textarea>
+        <div class="buttons">
+          <button id="numberSave" class="primary">儲存數理</button>
+          <button id="numberReset">還原示例</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="head"><h2>125組三才配置</h2><small id="triCount"></small></div>
+      <p class="small">完整列出五行三才組合索引。相生相剋可自動計算，專業斷語由你自行建立。</p>
+      <div style="margin-top:15px">
+        <label for="triSelect">選擇天格・人格・地格</label>
+        <select id="triSelect"></select>
+      </div>
+      <div class="notice" id="triRelation"></div>
+      <label for="triText">自訂三才解讀</label>
+      <textarea id="triText" maxlength="3000" placeholder="輸入此三才配置的專業解釋"></textarea>
+      <div class="buttons">
+        <button id="triSave" class="primary">儲存解讀</button>
+        <button class="danger" id="triDelete">刪除自訂解讀</button>
+      </div>
+    </div>
+  </section>
+  <section id="history" hidden>
+    <div class="card">
+      <div class="head"><h2>分析歷史紀錄</h2><button class="link danger" id="clearHistory">清除紀錄</button></div>
+      <input type="search" id="search" placeholder="搜尋姓名" aria-label="搜尋姓名">
+      <div id="historyList"></div>
+      <div class="notice">紀錄只在此瀏覽器儲存，最多100筆。可以讀取同一來源下V1.0的姓名紀錄；重新開啟時會按現有V2.0規則重新解讀。</div>
+      <div class="buttons">
+        <button id="backup">匯出完整備份</button>
+        <button id="restore">匯入備份</button>
+      </div>
+    </div>
+  </section>
+  <section id="settings" hidden>
+    <div class="card">
+      <div class="head"><h2>評分制度</h2><small>本機設定</small></div>
+      <div class="notice">以下為V2.0新增的可修改示例評分制度，不是傳統姓名學統一標準。所有權重合計必須為100。</div>
+      <div id="weightFields" class="fields"></div>
+      <h3 style="margin:20px 0 12px">各數理分類的基礎分數</h3>
+      <div class="fields">
+        <div><label for="goodPoints">吉（0–100）</label><input type="number" id="goodPoints" inputmode="numeric" min="0" max="100"></div>
+        <div><label for="mixedPoints">吉凶參半（0–100）</label><input type="number" id="mixedPoints" inputmode="numeric" min="0" max="100"></div>
+        <div><label for="badPoints">凶（0–100）</label><input type="number" id="badPoints" inputmode="numeric" min="0" max="100"></div>
+      </div>
+      <p class="small" style="margin-top:12px">任何有權重的格數未分類時，系統不會產生完整評分。</p>
+      <div class="buttons">
+        <button class="primary" id="scoreSave">儲存評分設定</button>
+        <button id="scoreReset">還原預設分數</button>
+      </div>
+    </div>
+    <div class="card" id="rulesCard">
+      <div class="head"><h2>計算規則及說明</h2></div>
+      <details open>
+        <summary>五格剖象法</summary>
+        <div class="formula">天格＝姓氏總筆畫＋單姓補1
+人格＝姓氏最後一字＋名字第一字
+地格＝名字總筆畫＋單名補1
+外格＝天格＋地格－人格
+總格＝姓名全部實際筆畫</div>
+        <p>補1只屬虛數，不計入總格。</p>
+      </details>
+      <details>
+        <summary>陰陽、五行及三才</summary>
+        <p>奇數屬陽，偶數屬陰。數理末位1、2為木；3、4為火；5、6為土；7、8為金；9、0為水。</p>
+        <p>相生：木生火、火生土、土生金、金生水、水生木。</p>
+        <p>相剋：木剋土、土剋水、水剋火、火剋金、金剋木。</p>
+        <p>三才依次取天格、人格及地格五行，合共125種組合。</p>
+      </details>
+      <details>
+        <summary>81數理與評分方式</summary>
+        <p>格數1至81按示例分類或本機自訂分類處理。超過81保留原始格數，不自行循環換算。</p>
+        <p>總分＝各格分類分數乘該格百分比權重後相加，最後四捨五入至整數。</p>
+        <p>評分純屬數理偏好整理工具，並非科學評估。</p>
+      </details>
+      <details>
+        <summary>字典及筆畫限制</summary>
+        <p>內置有限的繁體字參考筆畫，並非完整康熙字典。部首還原及繁簡異體字可能因流派而不同。使用自訂字庫可覆蓋參考值。</p>
+        <p>字庫修改只影響重新輸入的姓名；已儲存紀錄會保留當時確認的筆畫。</p>
+      </details>
+      <details>
+        <summary>資料安全及私隱</summary>
+        <p>本工具不主動上傳姓名，不設追蹤工具。姓名歷史紀錄需要你主動儲存，瀏覽器本機儲存並非加密保管。</p>
+        <p>GitHub Pages 同一來源下的其他項目可能共用儲存來源。請勿把敏感客戶資料儲存在共用裝置。</p>
+        <p>圖片、文字、備份或WhatsApp分享由使用者主動操作，請自行核對內容。</p>
+      </details>
+      <details>
+        <summary>iPhone 主畫面安裝</summary>
+        <p>在Safari開啟正式網站，按分享圖示，再選擇「加入主畫面」。本版未包含Service Worker離線快取。</p>
+      </details>
+    </div>
+    <div class="card">
+      <div class="head"><h2>資料及網站管理</h2></div>
+      <p class="small">Golf Chan 姓名學專業分析系統 · V2.0</p>
+      <p class="small">版本日期：01/01/2027</p>
+      <div id="storageStatus" class="notice"></div>
+      <div class="buttons">
+        <button id="settingsBackup">匯出規則 JSON</button>
+        <button id="settingsImport">匯入規則／備份</button>
+        <button id="fullBackup">完整資料備份</button>
+        <button class="primary" id="source">下載 index.html</button>
+      </div>
+      <input type="file" id="fileInput" accept=".json,application/json" hidden>
+      <p class="small" style="margin-top:12px">下載網站只包含預設程式，不包括自訂規則及歷史姓名。請另外匯出JSON以保留設定。</p>
+      <div class="buttons">
+        <button id="resetSettings" class="danger">還原所有規則</button>
+        <button id="erase" class="danger">清除本App資料</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <b>GOLF CHAN</b>
+  <div>東方文化 · 姓名數理 · 專業分析</div>
+  <div>© <span id="year"></span> Golf Chan · V2.0</div>
+  <div>傳統文化研究及娛樂參考</div>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const SOURCE="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const HKEY="golfchan.name.v1.history";
+const CKEY="golfchan.name.v2.config";
+const HAN=/^\p{Script=Han}{1,2}$/u;
+const ONE=/^\p{Script=Han}$/u;
+const EL=["木","火","土","金","水"];
+const COLOR={木:"#a2d9ad",火:"#f2a08c",土:"#dbb47e",金:"#e4d7b3",水:"#92c9e6"};
+const NAMES=["天格","人格","地格","外格","總格"];
+const CATS=["吉","吉凶參半","凶","未分類"];
+const CLASSES=["good","mixed","bad","neutral"];
+const GOOD=[1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,39,41,45,47,48,52,57,61,63,65,67,68,81];
+const MIX=[26,27,30,38,40,42,49,50,51,53,55,58,71,73,75,77,78];
+const FIELDS=[
+  "傳統上用於象徵家族背景及先天環境，單姓會補上一個虛數。",
+  "五格理論中的中心格，常用於象徵個人特質及處事方式。",
+  "由名字部分組成，傳統上象徵早期發展及個人基礎。",
+  "由天格、地格及人格推算，傳統上象徵對外關係。",
+  "姓名全部實際筆畫之和，傳統上象徵整體發展。"
+];
+const TRAIT={木:"生長、規劃與開展",火:"熱情、表達與行動",土:"穩定、承載與實務",金:"秩序、決斷與原則",水:"流動、適應與思考"};
+const DICT={
+  "陳":16,"李":7,"王":4,"張":11,"劉":15,"何":7,"林":8,"黃":12,
+  "吳":7,"周":8,"梁":11,"趙":14,"楊":13,"許":11,"鄭":19,"羅":20,
+  "馮":12,"鄧":19,"曾":12,"謝":17,"蔡":17,"胡":11,"徐":10,"葉":15,
+  "郭":15,"高":10,"馬":10,"方":4,"潘":16,"文":4,"朱":6,"姚":9,
+  "蘇":22,"彭":12,"董":15,"莊":13,"余":7,"沈":8,"唐":10,"夏":10,
+  "袁":10,"江":7,"邱":12,"鍾":17,"蕭":18,"歐":15,"陽":17,"司":5,
+  "徒":10,"上":3,"官":8,"諸":16,"葛":15,"孫":10,"麥":11,"龍":16,
+  "田":5,"白":5,"金":8,"秦":10,"石":5,"尹":4,"洪":10,"黎":15,
+  "志":7,"明":8,"偉":11,"華":14,"美":9,"麗":19,"嘉":14,"家":10,
+  "豪":14,"俊":9,"傑":12,"建":9,"國":11,"強":11,"輝":15,"德":15,
+  "成":7,"光":6,"正":5,"安":6,"平":5,"健":11,"康":11,"永":5,
+  "生":5,"慧":15,"敏":11,"欣":8,"怡":9,"恩":10,"晴":12,
+  "心":4,"月":4,"日":4,"天":4,"子":3,"一":1,"二":2,"三":3,
+  "四":5,"五":4,"六":4,"七":2,"八":2,"九":2,"十":2,"大":3,
+  "小":3,"中":4,"山":3,"水":4,"木":4,"火":4,"土":3,"川":3,
+  "東":8,"南":9,"西":6,"北":5,"玉":5,"清":12,"海":11,"洋":10,
+  "浩":11,"宇":6,"軒":10,"承":8,"宏":7,"遠":17,"泰":9,"福":14,
+  "富":12,"貴":12,"榮":14,"達":16,"昌":8,"樂":15,"智":12,"信":9,
+  "仁":4,"義":13,"禮":18,"善":12,"立":5,"毅":15,"勇":9,"力":2,
+  "思":9,"詩":13,"雅":12,"婷":12,"玲":10,"雯":12,"君":7,"秀":7,
+  "如":6,"雪":11,"雨":8,"雲":12,"夢":14,"琪":13,"盈":9,
+  "友":4,"新":13,"才":3,"旭":6,"晨":11,"星":9,"威":9,"雄":12,
+  "博":12,"勝":12,"賢":15,"耀":20,"發":12,"順":12,"景":12,"元":4,
+  "和":8,"興":16,"風":9,"春":9,"秋":9,"冬":5,
+  "可":5,"之":4,"有":6,"人":2,"千":3,"萬":15,"寶":20,"吉":6
+};
+const DEFAULT=()=>({weights:[10,30,20,10,30],points:[100,60,20],dict:{},numbers:{},tri:{}});
+let cfg=DEFAULT(),records=[],current=null,comparison=[],selectedNumber=1,historyError=false,configError=false,timer;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+function node(tag,text,cls){
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=String(text);
+  if(cls)n.className=cls;
+  return n;
+}
+function btn(text,fn,cls){
+  const b=node("button",text,cls);b.type="button";b.onclick=fn;return b;
+}
+function msg(text){
+  $("toast").textContent=text;$("toast").hidden=false;
+  clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,4000);
+}
+function hk(t){
+  return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Hong_Kong",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(t)).replace(",","");
+}
+function validRecord(r){
+  return r&&typeof r.s==="string"&&typeof r.g==="string"&&HAN.test(r.s)&&HAN.test(r.g)&&
+  Array.isArray(r.v)&&r.v.length===Array.from(r.s+r.g).length&&r.v.every(n=>int(n,1,64))&&
+  Number.isSafeInteger(r.t)&&r.t>=0&&r.t<=8640000000000000;
+}
+function clean(r){return {s:r.s,g:r.g,v:r.v.slice(),t:r.t}}
+function same(a,b){return a.s===b.s&&a.g===b.g&&a.v.join(",")===b.v.join(",")}
+function validConfig(c){
+  if(!c||!Array.isArray(c.weights)||c.weights.length!==5||!c.weights.every(x=>int(x,0,100))||c.weights.reduce((a,b)=>a+b,0)!==100)return false;
+  if(!Array.isArray(c.points)||c.points.length!==3||!c.points.every(x=>int(x,0,100)))return false;
+  for(const key of ["dict","numbers","tri"])if(!c[key]||typeof c[key]!=="object"||Array.isArray(c[key]))return false;
+  if(Object.keys(c.dict).length>30000||Object.keys(c.numbers).length>81||Object.keys(c.tri).length>125)return false;
+  return Object.entries(c.dict).every(([k,v])=>ONE.test(k)&&int(v,1,64))&&
+  Object.entries(c.numbers).every(([k,v])=>String(Number(k))===k&&int(Number(k),1,81)&&v&&CATS.includes(v.cat)&&typeof v.note==="string"&&v.note.length<=3000)&&
+  Object.entries(c.tri).every(([k,v])=>/^[木火土金水]{3}$/.test(k)&&typeof v==="string"&&v.length<=3000);
+}
+function canonicalConfig(c){
+  return {weights:c.weights.slice(),points:c.points.slice(),dict:{...c.dict},numbers:Object.fromEntries(Object.entries(c.numbers).map(([k,v])=>[k,{cat:v.cat,note:v.note}])),tri:{...c.tri}};
+}
+try{
+  const raw=localStorage.getItem(HKEY);
+  if(raw!==null){
+    const a=JSON.parse(raw);
+    if(!Array.isArray(a)||a.length>100||!a.every(validRecord))throw Error();
+    records=a.map(clean);
+  }
+}catch(e){historyError=true}
+try{
+  const raw=localStorage.getItem(CKEY);
+  if(raw!==null){
+    const a=JSON.parse(raw);if(!validConfig(a))throw Error();
+    cfg=canonicalConfig(a);
+  }
+}catch(e){configError=true}
+function writeHistory(a){
+  if(historyError){msg("原有紀錄未能讀取，為保護資料已停止寫入。");return false}
+  try{
+    localStorage.setItem(HKEY,JSON.stringify(a));records=a;storageInfo();return true;
+  }catch(e){msg("儲存失敗，請檢查瀏覽器權限或空間。");return false}
+}
+function writeConfig(next){
+  if(!validConfig(next)){msg("設定格式不正確。");return false}
+  if(configError){msg("原有設定讀取失敗，請先處理儲存問題。");return false}
+  try{
+    localStorage.setItem(CKEY,JSON.stringify(next));cfg=canonicalConfig(next);
+    refreshConfig();return true;
+  }catch(e){msg("未能儲存設定，請檢查瀏覽器權限及空間。");return false}
+}
+function stroke(ch){return own(cfg.dict,ch)?cfg.dict[ch]:DICT[ch]}
+function numberRule(n){
+  if(n>81)return {cat:"未分類",note:"數值超過81，保留原始數值。",source:"未分類"};
+  if(own(cfg.numbers,n))return {...cfg.numbers[n],source:"自訂規則"};
+  return {cat:GOOD.includes(n)?"吉":MIX.includes(n)?"吉凶參半":"凶",note:"",source:"示例分類"};
+}
+function element(n){return EL[Math.floor(((n-1)%10)/2)]}
+function relation(a,b){
+  const d=(EL.indexOf(b)-EL.indexOf(a)+5)%5;
+  return d===0?a+"與"+b+"比和":d===1?a+"生"+b:d===4?b+"生"+a:d===2?a+"剋"+b:b+"剋"+a;
+}
+function compute(v,k){
+  const a=v.slice(0,k),b=v.slice(k),sum=x=>x.reduce((m,n)=>m+n,0);
+  const t=sum(a)+(a.length===1?1:0);
+  const p=a[a.length-1]+b[0];
+  const d=sum(b)+(b.length===1?1:0);
+  const o=t+d-p,z=sum(v);
+  const values=[t,p,d,o,z];
+  const grid=values.map((n,i)=>{
+    const r=numberRule(n),ci=CATS.indexOf(r.cat);
+    return {n,name:NAMES[i],el:element(n),yin:n%2?"陽":"陰",...r,cls:CLASSES[ci],points:ci===3?null:cfg.points[ci],weight:cfg.weights[i]};
+  });
+  const score=grid.some(g=>g.points===null&&g.weight>0)?null:Math.round(grid.reduce((s,g)=>s+(g.points||0)*g.weight,0)/100);
+  const tri=grid.slice(0,3).map(g=>g.el);
+  const counts=Object.fromEntries(EL.map(e=>[e,grid.filter(g=>g.el===e).length]));
+  const yang=grid.filter(g=>g.yin==="陽").length;
+  const formulas=[
+    "天格："+a.join("＋")+(a.length===1?"＋1（虛數）":"")+"＝"+t,
+    "人格："+a[a.length-1]+"＋"+b[0]+"＝"+p,
+    "地格："+b.join("＋")+(b.length===1?"＋1（虛數）":"")+"＝"+d,
+    "外格："+t+"＋"+d+"－"+p+"＝"+o,
+    "總格："+v.join("＋")+"＝"+z
+  ];
+  return {grid,score,tri,counts,yang,formulas};
+}
+const calc=r=>compute(r.v,Array.from(r.s).length);
+const scoreText=c=>c.score===null?"未評分":c.score+"分";
+function page(id){
+  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==id);
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id);
+    b.setAttribute("aria-pressed",String(b.dataset.page===id));
+  });
+  if(id==="history")renderHistory();
+  if(id==="compare")renderCompare();
+  if(id==="library")renderLibrary();
+  if(id==="settings")renderSettings();
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>page(b.dataset.page));
+function clearExports(){
+  $("reportText").value="";$("reportText").hidden=true;
+  $("reportPreview").removeAttribute("src");$("reportPreview").hidden=true;
+}
+function invalidate(){
+  current=null;$("results").hidden=true;$("error").textContent="";clearExports();
+}
+function names(){return {s:$("surname").value.trim(),g:$("given").value.trim()}}
+function build(values){
+  invalidate();
+  const {s,g}=names(),box=$("strokeFields");
+  box.replaceChildren();$("strokeArea").hidden=true;
+  if(!s&&!g)return;
+  if((s&&!HAN.test(s))||(g&&!HAN.test(g))){
+    $("error").textContent="姓氏及名字各只可以輸入一至兩個漢字。";return;
+  }
+  $("strokeArea").hidden=false;
+  Array.from(s+g).forEach((ch,i)=>{
+    const wrap=node("div",undefined,"stroke");
+    const label=node("label",i<Array.from(s).length?"姓氏":"名字");
+    const f=node("input");f.type="number";f.min="1";f.max="64";f.step="1";f.inputMode="numeric";f.id="stroke"+i;
+    label.htmlFor=f.id;f.setAttribute("aria-label",ch+"的筆畫");
+    const n=values?values[i]:stroke(ch);
+    f.value=n||"";f.placeholder="筆畫";
+    const status=node("small",values?"已確認筆畫":own(cfg.dict,ch)?"自訂字庫":n?"內置參考":"請手動輸入",n?"":"danger");
+    f.oninput=()=>{invalidate();status.textContent=f.value?"手動設定":"請手動輸入";status.className=f.value?"":"danger"};
+    wrap.append(label,node("b",ch),f,status);box.append(wrap);
+  });
+}
+function getInput(){
+  const {s,g}=names();
+  if(!HAN.test(s)||!HAN.test(g)){$("error").textContent="請完整輸入姓氏及名字，每部分一至兩個漢字。";return null}
+  const fs=Array.from($("strokeFields").querySelectorAll("input"));
+  const v=fs.map(f=>Number(f.value));
+  const bad=v.findIndex(n=>!int(n,1,64));
+  if(bad>=0||v.length!==Array.from(s+g).length){
+    $("error").textContent="請輸入每個字的正確筆畫，範圍為1至64的整數。";
+    if(fs[bad])fs[bad].focus();return null;
+  }
+  return {s,g,v,t:Date.now()};
+}
+$("surname").oninput=()=>build();$("given").oninput=()=>build();
+$("demo").onclick=()=>{
+  $("surname").value="陳";$("given").value="志明";build([16,7,8]);
+  msg("已載入示範姓名，按「開始專業分析」查看結果。");
+};
+function clearInput(){
+  $("surname").value="";$("given").value="";$("anonymous").checked=false;build();
+  $("resultName").textContent="";$("surname").focus();
+}
+$("clear").onclick=clearInput;
+$("rulesBtn").onclick=()=>{page("settings");$("rulesCard").scrollIntoView({block:"start"})};
+$("remember").onclick=()=>{
+  const r=getInput();if(!r)return;
+  const next=clone(cfg),seen={};
+  for(const [i,ch] of Array.from(r.s+r.g).entries()){
+    if(own(seen,ch)&&seen[ch]!==r.v[i]){msg("相同漢字的筆畫不一致，請先修正。");return}
+    seen[ch]=r.v[i];next.dict[ch]=r.v[i];
+  }
+  if(confirm("將這些漢字及筆畫加入本機字庫？已有同字設定會被更新。")&&writeConfig(next))msg("已加入自訂筆畫字庫。");
+};
+$("inputCard").onsubmit=e=>{e.preventDefault();const r=getInput();if(r)present(r)};
+function stat(a,b){const d=node("div",undefined,"stat");d.append(node("b",a),node("small",b));return d}
+function row(a,b){
+  const r=node("div",undefined,"row");r.append(node("span",a,"small"),node("strong",b,"gold"));return r;
+}
+function present(r,scroll=true){
+  current=clean(r);clearExports();$("error").textContent="";
+  const c=calc(r),{grid,tri,score,counts,yang}=c;
+  $("resultName").textContent=r.s+r.g;
+  $("resultMeta").replaceChildren();
+  [(Array.from(r.s).length===1?"單姓":"複姓")+"・"+(Array.from(r.g).length===1?"單名":"雙名"),"總格 "+grid[4].n,"三才 "+tri.join("・")].forEach(t=>$("resultMeta").append(node("span",t,"pill")));
+  $("resultTime").textContent=hk(r.t)+" 香港時間";
+  $("score").textContent=score===null?"—":score;
+  $("scoreRing").style.background="conic-gradient(#ddbd82 0% "+(score||0)+"%,#3a4b3d "+(score||0)+"% 100%)";
+  $("stats").replaceChildren(stat(grid.filter(g=>g.cat==="吉").length+"/5","吉數格數"),stat(yang+":"+(5-yang),"陽陰比例"),stat(EL.filter(e=>counts[e]).length+"/5","五行種類"));
+  $("fiveGrids").replaceChildren();$("details").replaceChildren();
+  grid.forEach((g,i)=>{
+    const item=node("div",undefined,"griditem");
+    const e=node("div",g.yin+g.el);e.style.color=COLOR[g.el];
+    item.append(node("strong",g.name),node("div",g.n,"num"),e,node("span",g.cat,"badge "+g.cls));
+    $("fiveGrids").append(item);
+    const d=node("div",undefined,"detail");
+    d.append(node("h3",g.name+" "+g.n+" · "+g.yin+g.el+" · "+g.cat),node("p",FIELDS[i]),node("p","五行文化意象："+TRAIT[g.el]+"。"));
+    if(g.note)d.append(node("p",g.note));
+    d.append(node("small",g.source+(g.note?"":" · 未設定專屬斷語")));
+    $("details").append(d);
+  });
+  $("gridSummary").textContent=CATS.map(t=>t+" "+grid.filter(g=>g.cat===t).length+"格").join("　");
+  $("scoreDetails").textContent=grid.map(g=>g.name+"："+(g.points===null?"未分類":g.points+"分")+" × "+g.weight+"%").join("\n")+"\n綜合參考分："+scoreText(c);
+  $("trinity").replaceChildren();
+  tri.forEach((e,i)=>{
+    if(i)$("trinity").append(node("span","—","gold"));
+    const w=node("div",undefined,"orbwrap"),o=node("div",e,"orb");o.style.color=COLOR[e];
+    w.append(o,node("small",NAMES[i]));$("trinity").append(w);
+  });
+  $("relations").replaceChildren(row("天・人",relation(tri[0],tri[1])),row("人・地",relation(tri[1],tri[2])),row("天・地",relation(tri[0],tri[2])));
+  $("triNote").textContent=cfg.tri[tri.join("")]||"此配置尚未加入自訂斷語，以上只顯示五行關係。";
+  $("distribution").replaceChildren();
+  EL.forEach(e=>{
+    const r=node("div",undefined,"barrow"),t=node("div",undefined,"track"),f=node("div",undefined,"fill");
+    f.style.background=COLOR[e];f.style.width=counts[e]*20+"%";t.append(f);
+    const a=node("strong",e);a.style.color=COLOR[e];r.append(a,t,node("span",counts[e]+"格 "+counts[e]*20+"%","small"));
+    $("distribution").append(r);
+  });
+  $("yinYang").replaceChildren(row("陽 · 奇數",yang+"格　"+yang*20+"%"),row("陰 · 偶數",(5-yang)+"格　"+(5-yang)*20+"%"));
+  const track=node("div",undefined,"track"),fill=node("div",undefined,"fill");
+  track.style.margin="16px 0";track.style.height="14px";track.style.background="#517c97";fill.style.width=yang*20+"%";fill.style.background="#d9b479";track.append(fill);$("yinYang").append(track);
+  $("yinYang").append(node("p",grid.map(g=>g.name+"："+g.yin).join("　"),"small"));
+  $("computation").textContent=c.formulas.join("\n");
+  $("results").hidden=false;
+  if(scroll)$("results").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+$("again").onclick=()=>{$("inputCard").scrollIntoView({block:"start"});$("surname").focus()};
+function openRecord(r){
+  $("surname").value=r.s;$("given").value=r.g;build(r.v);page("analysis");present(r);
+}
+$("save").onclick=()=>{
+  if(!current)return;
+  if(records.some(r=>same(r,current))){msg("相同姓名及筆畫已儲存。");return}
+  if(records.length>=100){msg("已達100筆上限，請先備份及整理紀錄。");return}
+  if(writeHistory([clean(current),...records]))msg("已儲存分析紀錄。");
+};
+function addComparison(r){
+  if(!r)return;
+  if(comparison.some(x=>same(x,r))){msg("此姓名已加入比較。");return}
+  if(comparison.length>=8){msg("最多可比較8個姓名。");return}
+  comparison.push(clean(r));renderCompare();msg("已加入姓名比較，共 "+comparison.length+" 個。");
+}
+$("addCompare").onclick=()=>addComparison(current);
+$("addName").onclick=()=>{page("analysis");clearInput();$("inputCard").scrollIntoView({block:"start"})};
+function sortedComparison(){
+  const list=comparison.map((r,i)=>({r,c:calc(r),i}));
+  if($("compareSort").value==="score")list.sort((a,b)=>(b.c.score??-1)-(a.c.score??-1)||a.i-b.i);
+  if($("compareSort").value==="total")list.sort((a,b)=>a.c.grid[4].n-b.c.grid[4].n);
+  return list;
+}
+function makeTable(headers){
+  const box=node("div",undefined,"tablebox"),t=node("table"),head=node("thead"),tr=node("tr"),body=node("tbody");
+  headers.forEach(h=>tr.append(node("th",h)));head.append(tr);t.append(head,body);box.append(t);return {box,body};
+}
+function renderCompare(){
+  const list=sortedComparison(),root=$("compareList");
+  root.replaceChildren();$("compareText").hidden=true;$("compareText").value="";
+  const scores=list.map(x=>x.c.score).filter(n=>n!==null);
+  $("compareStats").replaceChildren(stat(list.length+"/8","比較姓名"),stat(scores.length?Math.max(...scores):"—","最高參考分"),stat(scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):"—","平均參考分"));
+  if(!list.length){root.append(node("p","尚未加入姓名。請先完成姓名分析。","empty"));return}
+  const t=makeTable(["姓名","參考分",...NAMES,"三才","操作"]);
+  list.forEach(({r,c})=>{
+    const tr=node("tr");
+    [r.s+r.g,scoreText(c),...c.grid.map(g=>g.n+" "+g.cat),c.tri.join("")].forEach(x=>tr.append(node("td",x)));
+    const td=node("td");td.append(btn("查看",()=>openRecord(r)),btn("移除",()=>{comparison=comparison.filter(x=>x!==r);renderCompare()},"danger"));
+    tr.append(td);t.body.append(tr);
+  });
+  root.append(t.box);
+  root.append(node("p","手機可左右滑動比較表格。","small"));
+  list.forEach(({r,c})=>{
+    const d=node("div",undefined,"detail"),track=node("div",undefined,"track"),fill=node("div",undefined,"fill");
+    d.append(node("h3",r.s+r.g+"　"+scoreText(c)));
+    fill.style.width=(c.score||0)+"%";fill.style.background="#dcbc80";track.style.margin="10px 0";track.append(fill);d.append(track);
+    d.append(node("p","三才 "+c.tri.join("・")+" ｜ 吉數 "+c.grid.filter(g=>g.cat==="吉").length+"格"));
+    root.append(d);
+  });
+}
+$("compareSort").onchange=renderCompare;
+$("clearCompare").onclick=()=>{if(confirm("清除目前比較清單？")){comparison=[];renderCompare()}};
+function comparisonRows(){
+  return [["姓名","參考分",...NAMES,"三才"],...sortedComparison().map(({r,c})=>[r.s+r.g,scoreText(c),...c.grid.map(g=>g.n+" "+g.cat),c.tri.join("")])];
+}
+$("compareExport").onclick=()=>{
+  if(!comparison.length){msg("請先加入比較姓名。");return}
+  if(!confirm("CSV包括完整姓名，確定下載？"))return;
+  const text=comparisonRows().map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  download(new Blob(["\uFEFF"+text],{type:"text/csv;charset=utf-8"}),"GC-name-comparison.csv");
+};
+async function copyText(text,id){
+  try{await navigator.clipboard.writeText(text);msg("已複製。")}
+  catch(e){$(id).value=text;$(id).hidden=false;$(id).focus();$(id).select();msg("請手動複製文字。")}
+}
+$("compareCopy").onclick=()=>{
+  if(!comparison.length){msg("沒有比較資料。");return}
+  copyText(comparisonRows().map(r=>r.join("｜")).join("\n")+"\n數理參考分，僅供文化研究。","compareText");
+};
+function renderHistory(){
+  const root=$("historyList");root.replaceChildren();
+  if(historyError)root.append(node("div","舊版資料讀取失敗，暫停寫入以保護原有資料。","notice"));
+  const q=$("search").value.trim(),list=records.filter(r=>(r.s+r.g).includes(q));
+  if(!list.length){root.append(node("p",q?"找不到相關姓名。":"暫時未有分析紀錄。","empty"));return}
+  list.forEach(r=>{
+    const d=node("div",undefined,"historyitem"),c=calc(r),actions=node("div",undefined,"buttons");
+    d.append(node("strong",r.s+r.g),node("p",hk(r.t)+" · "+scoreText(c)+" · 總格 "+c.grid[4].n+" · "+c.tri.join(""),"small"));
+    actions.append(btn("查看報告",()=>openRecord(r)),btn("加入比較",()=>addComparison(r)),btn("刪除",()=>{
+      if(confirm("確定刪除此姓名紀錄？")&&writeHistory(records.filter(x=>x!==r))){renderHistory();msg("已刪除。")}
+    },"danger"));d.append(actions);root.append(d);
+  });
+}
+$("search").oninput=renderHistory;
+$("clearHistory").onclick=()=>{
+  if(!confirm("確定刪除所有歷史姓名紀錄？建議先匯出備份。"))return;
+  if(writeHistory([])){renderHistory();msg("已清除歷史紀錄。")}
+};
+function setFinder(s,v){
+  $("findSurname").value=s;$("findStrokes").value=v.join(",");
+  $("findResults").replaceChildren();$("findError").textContent="";
+}
+$("useFinder").onclick=()=>{
+  if(!current)return;
+  setFinder(current.s,current.v.slice(0,Array.from(current.s).length));page("finder");$("finder").scrollIntoView({block:"start"});
+};
+$("finderDemo").onclick=()=>setFinder("陳",[16]);
+$("findSurname").oninput=()=>{
+  const s=$("findSurname").value.trim();
+  $("findStrokes").value=HAN.test(s)?Array.from(s).map(ch=>stroke(ch)||"").join(","):"";
+};
+$("finder").addEventListener("input",()=>{$("findResults").replaceChildren();$("findError").textContent=""});
+function readInt(id,min,max){const s=$(id).value.trim(),n=Number(s);return s!==""&&int(n,min,max)?n:null}
+$("findBtn").onclick=()=>{
+  const s=$("findSurname").value.trim(),raw=$("findStrokes").value.trim();
+  const sv=raw.split(/[,，、\s]+/).map(Number),k=Array.from(s).length;
+  const lo=readInt("findMin",1,64),hi=readInt("findMax",1,64),min=readInt("findMinScore",0,100);
+  const length=Number($("findLength").value);
+  const error=$("findError"),root=$("findResults");
+  root.replaceChildren();error.textContent="";
+  if(!HAN.test(s)||sv.length!==k||!sv.every(n=>int(n,1,64))){error.textContent="請輸入正確姓氏及相同數量的姓氏筆畫。";return}
+  if(lo===null||hi===null||lo>hi||min===null){error.textContent="筆畫範圍為1至64，分數為0至100，最少筆畫不可大於最多筆畫。";return}
+  const list=[];
+  for(let i=lo;i<=hi;i++){
+    for(let j=length===2?lo:0;j<=(length===2?hi:0);j++){
+      const v=length===2?[i,j]:[i],c=compute([...sv,...v],k);
+      if(c.score===null||c.score<min)continue;
+      if($("onlyGood").checked&&![1,2,4].every(x=>c.grid[x].cat==="吉"))continue;
+      if($("noBad").checked&&c.grid.some(x=>x.cat==="凶"))continue;
+      list.push({v,c});
+    }
+  }
+  list.sort((a,b)=>b.c.score-a.c.score||a.c.grid[4].n-b.c.grid[4].n);
+  root.append(node("h3","找到 "+list.length+" 組候選筆畫"));
+  if(!list.length){root.append(node("p","請嘗試放寬篩選條件，或核對姓氏筆畫。未評分組合不會列出。","empty"));return}
+  const t=makeTable(["名字筆畫","參考分","人格","地格","外格","總格","三才","查字"]);
+  const merged={...DICT,...cfg.dict};
+  const charMap={};
+  Object.entries(merged).forEach(([ch,n])=>{if(!charMap[n])charMap[n]=[];charMap[n].push(ch)});
+  const details=node("div",undefined,"editbox");details.hidden=true;
+  const allRows=list.slice(0,100);
+  allRows.forEach(({v,c})=>{
+    const tr=node("tr");
+    [v.join("＋"),c.score,...c.grid.slice(1).map(g=>g.n+" "+g.cat),c.tri.join("")].forEach(x=>tr.append(node("td",x)));
+    const td=node("td");td.append(btn("查字",()=>{
+      details.hidden=false;details.replaceChildren(node("h3",s+" · 名字筆畫 "+v.join("＋")));
+      v.forEach((n,i)=>{
+        const chars=charMap[n]||[];
+        details.append(node("p","名字第"+(i+1)+"字（"+n+"畫）","gold"));
+        details.append(node("p",chars.length?chars.slice(0,120).join("、"):"目前字庫沒有對應漢字。","small"));
+        if(chars.length>120)details.append(node("small","顯示首120個字，共"+chars.length+"個。"));
+      });
+      details.append(node("p","上述只為同筆畫漢字，包含姓氏等字，並未經字義及讀音篩選。","notice"));
+      details.scrollIntoView({block:"nearest"});
+    }));tr.append(td);t.body.append(tr);
+  });
+  root.append(node("p","按參考分排列，最多顯示首100組。手機可左右滑動表格。","small"),t.box,details);
+};
+function renderLibrary(){
+  $("dictCount").textContent="合併字庫 "+Object.keys({...DICT,...cfg.dict}).length+" 字";
+  $("customChars").replaceChildren();
+  const chars=Object.entries(cfg.dict);
+  if(!chars.length)$("customChars").append(node("p","尚未加入自訂字庫。","small"));
+  chars.slice(0,500).forEach(([ch,n])=>$("customChars").append(node("span",ch+" "+n,"chip")));
+  if(chars.length>500)$("customChars").append(node("small","只顯示首500個字，其餘可直接查詢。"));
+  displayNumbers();updateTri();
+}
+function lookup(){
+  const ch=$("dictChar").value.trim();
+  if(!ONE.test(ch)){$("dictStatus").textContent="請輸入一個漢字。";$("dictStroke").value="";return}
+  const n=stroke(ch);$("dictStroke").value=n||"";
+  $("dictStatus").textContent=n?ch+"："+n+"畫 · "+(own(cfg.dict,ch)?"自訂字庫":"內置參考"):"未收錄，請自行輸入筆畫。";
+}
+$("dictLookup").onclick=lookup;
+$("dictChar").oninput=lookup;
+$("dictSave").onclick=()=>{
+  const ch=$("dictChar").value.trim(),n=readInt("dictStroke",1,64);
+  if(!ONE.test(ch)||n===null){msg("請輸入單一漢字及1至64之間的整數。");return}
+  const next=clone(cfg);next.dict[ch]=n;
+  if(writeConfig(next)){lookup();msg("已儲存自訂筆畫。")}
+};
+$("dictDelete").onclick=()=>{
+  const ch=$("dictChar").value.trim();
+  if(!own(cfg.dict,ch)){msg("找不到自訂值。");return}
+  if(!confirm("移除此字的自訂筆畫？"))return;
+  const next=clone(cfg);delete next.dict[ch];
+  if(writeConfig(next)){lookup();msg("已移除自訂值。")}
+};
+$("dictImport").onclick=()=>{
+  const lines=$("dictBulk").value.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length||lines.length>30000){msg("請輸入1至30000行字庫資料。");return}
+  const map={};
+  for(let i=0;i<lines.length;i++){
+    const parts=lines[i].split(/[,，\s]+/);
+    if(parts.length!==2||!ONE.test(parts[0])||!/^\d+$/.test(parts[1])||!int(Number(parts[1]),1,64)){
+      msg("第"+(i+1)+"行格式錯誤，未匯入任何資料。");return;
+    }
+    const [ch,n]=parts;
+    if(own(map,ch)&&map[ch]!==Number(n)){msg("同一漢字存在不同筆畫："+ch);return}
+    map[ch]=Number(n);
+  }
+  if(!confirm("確認合併 "+Object.keys(map).length+" 個漢字？重複字會更新。"))return;
+  const next=clone(cfg);Object.assign(next.dict,map);
+  if(writeConfig(next)){$("dictBulk").value="";msg("字庫匯入完成。")}
+};
+function displayNumbers(){
+  const root=$("numberGrid");root.replaceChildren();
+  for(let i=1;i<=81;i++){
+    const rule=numberRule(i),b=btn("",()=>{selectedNumber=i;displayNumbers();$("numberTitle").scrollIntoView({block:"nearest"})},CLASSES[CATS.indexOf(rule.cat)]+(i===selectedNumber?" selected":""));
+    b.append(node("span",i),node("small",rule.cat==="吉凶參半"?"半吉":rule.cat));
+    b.setAttribute("aria-label",i+"，"+rule.cat);root.append(b);
+  }
+  const r=numberRule(selectedNumber);
+  $("numberTitle").textContent="數理 "+selectedNumber+" · "+r.source;
+  $("numberClass").value=r.cat;$("numberNote").value=r.note;
+}
+$("numberSave").onclick=()=>{
+  const next=clone(cfg);next.numbers[selectedNumber]={cat:$("numberClass").value,note:$("numberNote").value.trim()};
+  if(writeConfig(next))msg("已儲存數理 "+selectedNumber+"。");
+};
+$("numberReset").onclick=()=>{
+  if(!confirm("確定還原此數理的示例分類及移除自訂解釋？"))return;
+  const next=clone(cfg);delete next.numbers[selectedNumber];if(writeConfig(next))msg("已還原。");
+};
+for(const a of EL)for(const b of EL)for(const c of EL){
+  const o=node("option",a+"・"+b+"・"+c);o.value=a+b+c;$("triSelect").append(o);
+}
+function updateTri(){
+  const key=$("triSelect").value,[a,b,c]=Array.from(key);
+  $("triCount").textContent="已設定 "+Object.keys(cfg.tri).length+" / 125";
+  $("triRelation").textContent="天人："+relation(a,b)+"　人地："+relation(b,c)+"　天地："+relation(a,c);
+  $("triText").value=cfg.tri[key]||"";
+}
+$("triSelect").onchange=updateTri;
+$("triSave").onclick=()=>{
+  const next=clone(cfg),key=$("triSelect").value,text=$("triText").value.trim();
+  if(!text){msg("請輸入三才解讀。");return}
+  next.tri[key]=text;if(writeConfig(next))msg("已儲存三才解讀。");
+};
+$("triDelete").onclick=()=>{
+  if(!confirm("刪除此配置的自訂解讀？"))return;
+  const next=clone(cfg);delete next.tri[$("triSelect").value];if(writeConfig(next))msg("已刪除自訂解讀。");
+};
+NAMES.forEach((name,i)=>{
+  const d=node("div"),l=node("label",name+"權重（%）"),f=node("input");
+  f.id="weight"+i;f.type="number";f.inputMode="numeric";f.min="0";f.max="100";l.htmlFor=f.id;
+  d.append(l,f);$("weightFields").append(d);
+});
+function storageInfo(){
+  $("storageStatus").textContent=historyError||configError?"本機資料或設定讀取異常，核心分析仍可使用。請先備份可讀資料。":"本機紀錄 "+records.length+" 筆 · 自訂字庫 "+Object.keys(cfg.dict).length+" 字 · 自訂數理 "+Object.keys(cfg.numbers).length+" 項 · 三才解讀 "+Object.keys(cfg.tri).length+" 組。";
+}
+function renderSettings(){
+  cfg.weights.forEach((n,i)=>$("weight"+i).value=n);
+  ["goodPoints","mixedPoints","badPoints"].forEach((id,i)=>$(id).value=cfg.points[i]);
+  storageInfo();
+}
+function refreshConfig(){
+  renderSettings();renderLibrary();renderCompare();renderHistory();
+  $("findResults").replaceChildren();
+  if(current)present(current,false);
+}
+$("scoreSave").onclick=()=>{
+  const next=clone(cfg);
+  next.weights=NAMES.map((_,i)=>readInt("weight"+i,0,100));
+  next.points=["goodPoints","mixedPoints","badPoints"].map(id=>readInt(id,0,100));
+  if(!validConfig(next)){msg("各項須為0至100整數，五格權重合計必須為100。");return}
+  if(writeConfig(next))msg("已更新評分制度。");
+};
+$("scoreReset").onclick=()=>{
+  if(!confirm("還原評分分數及權重？"))return;
+  const next=clone(cfg);next.weights=DEFAULT().weights;next.points=DEFAULT().points;
+  if(writeConfig(next))msg("已還原預設評分。");
+};
+$("resetSettings").onclick=()=>{
+  if(!confirm("確定還原所有自訂字庫、數理、三才及評分？姓名歷史紀錄會保留。"))return;
+  try{
+    localStorage.removeItem(CKEY);cfg=DEFAULT();configError=false;refreshConfig();msg("已還原所有設定。");
+  }catch(e){msg("瀏覽器阻止刪除設定。")}
+};
+$("erase").onclick=()=>{
+  if(!confirm("確定清除姓名紀錄、所有自訂規則及目前輸入？此操作不能復原。"))return;
+  try{
+    localStorage.removeItem(HKEY);localStorage.removeItem(CKEY);
+    location.reload();
+  }catch(e){msg("無法完成清除，請在瀏覽器設定檢查網站資料。")}
+};
+function download(blob,name){
+  try{
+    const url=URL.createObjectURL(blob),a=node("a");
+    a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    msg("已提出下載要求，請檢查下載項目。");
+  }catch(e){msg("此預覽環境可能不支援下載，請使用瀏覽器開啟。")}
+}
+function backup(full){
+  if(configError||(full&&historyError)){msg("原有資料讀取失敗，暫不能建立可靠備份。");return}
+  if(!confirm(full?"完整備份包含私人姓名及自訂規則，請妥善保管。繼續？":"設定備份包含自訂解釋及字庫，請先確保沒有私人資料。繼續？"))return;
+  const data={version:2,type:full?"full":"config",config:canonicalConfig(cfg)};
+  if(full)data.records=records.map(clean);
+  download(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),full?"GC-name-V2-backup.json":"GC-name-V2-rules.json");
+}
+$("backup").onclick=$("fullBackup").onclick=()=>backup(true);
+$("settingsBackup").onclick=()=>backup(false);
+$("restore").onclick=$("settingsImport").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";if(!file)return;
+  try{
+    if(!/\.json$/i.test(file.name)||file.size>4000000||file.type&&!["application/json","text/plain","application/octet-stream"].includes(file.type))throw Error();
+    const b=JSON.parse(await file.text());
+    if(!b||![1,2].includes(b.version))throw Error();
+    const hasRecords=b.version===1||b.type==="full",hasCfg=b.version===2;
+    if(hasCfg&&(!["full","config"].includes(b.type)||!validConfig(b.config)))throw Error();
+    if(hasRecords&&(!Array.isArray(b.records)||b.records.length>100||!b.records.every(validRecord)))throw Error();
+    if(hasRecords&&historyError||hasCfg&&configError){msg("現有資料異常，已停止匯入以免覆蓋。");return}
+    const next=records.map(clean);
+    if(hasRecords)for(const r of b.records)if(!next.some(x=>same(x,r)))next.push(clean(r));
+    if(next.length>100){msg("合併後將超過100筆，請先整理紀錄。");return}
+    if(!confirm("新增 "+(next.length-records.length)+" 筆姓名紀錄。"+(hasCfg?"自訂字庫、數理及評分設定將被備份版本取代。":"原有自訂設定不變。")+"確定繼續？"))return;
+    const oldH=localStorage.getItem(HKEY),oldC=localStorage.getItem(CKEY);
+    try{
+      if(hasRecords)localStorage.setItem(HKEY,JSON.stringify(next));
+      if(hasCfg)localStorage.setItem(CKEY,JSON.stringify(canonicalConfig(b.config)));
+    }catch(err){
+      try{
+        if(hasRecords){if(oldH===null)localStorage.removeItem(HKEY);else localStorage.setItem(HKEY,oldH)}
+        if(hasCfg){if(oldC===null)localStorage.removeItem(CKEY);else localStorage.setItem(CKEY,oldC)}
+      }catch(rollback){msg("儲存及回復均未完成，請保留備份並重新檢查。");return}
+      msg("空間不足或儲存失敗，已嘗試回復舊資料。");return;
+    }
+    if(hasRecords)records=next;
+    if(hasCfg)cfg=canonicalConfig(b.config);
+    refreshConfig();msg("備份匯入完成。");
+  }catch(e){msg("檔案格式、大小或內容不符合要求。")}
+};
+function report(){
+  if(!current)return "";
+  const c=calc(current),hide=$("anonymous").checked;
+  const lines=["Golf Chan｜姓名學專業分析報告 V2.0","姓名："+(hide?"已隱藏":current.s+current.g),"時間："+hk(current.t),"規則參考分："+scoreText(c),"","【五格數理】"];
+  c.grid.forEach(g=>{
+    lines.push(g.name+"："+g.n+"｜"+g.yin+g.el+"｜"+g.cat+"｜"+g.source);
+    if(!hide&&g.note)lines.push(g.note);
+  });
+  lines.push("","【三才配置】"+c.tri.join("・"),"天人："+relation(c.tri[0],c.tri[1]),"人地："+relation(c.tri[1],c.tri[2]),"天地："+relation(c.tri[0],c.tri[2]));
+  if(!hide&&cfg.tri[c.tri.join("")])lines.push(cfg.tri[c.tri.join("")]);
+  lines.push("","五行分布："+EL.map(e=>e+c.counts[e]).join("、"),"陰陽：陽"+c.yang+"格、陰"+(5-c.yang)+"格");
+  if(!hide)lines.push("","【計算過程】",...c.formulas);
+  lines.push("","參考分按本機規則計算，僅供傳統文化研究及娛樂參考。");
+  return lines.join("\n");
+}
+function manualReport(){
+  $("reportText").value=report();$("reportText").hidden=false;$("reportText").focus();$("reportText").select();msg("請手動複製下方報告。");
+}
+$("copy").onclick=()=>copyText(report(),"reportText");
+$("whatsapp").onclick=()=>{
+  if(!current)return;
+  const text=report();
+  if(text.length>1800){manualReport();msg("內容較長，請複製後手動貼到WhatsApp。");return}
+  const w=window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+  if(w){try{w.opener=null}catch(e){}}else manualReport();
+};
+$("nativeShare").onclick=async()=>{
+  try{
+    if(!navigator.share){manualReport();return}
+    await navigator.share({title:"Golf Chan 姓名學分析",text:report()});
+  }catch(e){if(e.name!=="AbortError")manualReport()}
+};
+$("anonymous").onchange=clearExports;
+$("print").onclick=()=>{
+  if($("anonymous").checked&&!confirm("列印仍會包含姓名及自訂內容。確定繼續？"))return;
+  try{window.print()}catch(e){manualReport()}
+};
+$("png").onclick=()=>{
+  if(!current)return;
+  try{
+    const c=calc(current),canvas=document.createElement("canvas");
+    canvas.width=1080;canvas.height=1750;
+    const x=canvas.getContext("2d");if(!x)throw Error();
+    const grad=x.createLinearGradient(0,0,0,1750);
+    grad.addColorStop(0,"#283f30");grad.addColorStop(1,"#0b120e");
+    x.fillStyle=grad;x.fillRect(0,0,1080,1750);
+    x.strokeStyle="#b59b65";x.lineWidth=2;x.strokeRect(36,36,1008,1678);
+    function text(s,a,b,size,color="#f0eadc",width=930){
+      x.fillStyle=color;x.font=size+'px "PingFang HK","Microsoft JhengHei",sans-serif';x.textAlign="center";x.fillText(String(s),a,b,width);
+    }
+    text("G O L F   C H A N",540,117,33,"#e5c58d");
+    text("姓名學專業分析報告",540,203,49);
+    text($("anonymous").checked?"姓名已隱藏":current.s+current.g,540,307,72,"#e5c58d");
+    text(hk(current.t)+"　香港時間",540,371,27,"#bbcbbf");
+    text("規則參考分　"+scoreText(c),540,459,45,"#e5c58d");
+    c.grid.forEach((g,i)=>{
+      const y=567+i*98;x.fillStyle="#ffffff0d";x.fillRect(85,y-50,910,78);
+      text(g.name,190,y,35);text(g.n,400,y,43,"#e5c58d");
+      text(g.yin+g.el,596,y,35,COLOR[g.el]);text(g.cat,837,y,30,g.cls==="good"?"#a8e2b8":g.cls==="bad"?"#ef9d91":"#d9bc83",270);
+    });
+    text("三才配置　"+c.tri.join(" ・ "),540,1090,42,"#e5c58d");
+    text("天人："+relation(c.tri[0],c.tri[1])+"　人地："+relation(c.tri[1],c.tri[2]),540,1160,31);
+    text("五行分布",540,1270,36,"#e5c58d");
+    EL.forEach((e,i)=>text(e+" "+c.counts[e],180+i*180,1350,36,COLOR[e]));
+    text("陽 "+c.yang+" 格　｜　陰 "+(5-c.yang)+" 格",540,1458,32);
+    text("評分按本機自訂或示例規則計算",540,1550,26,"#b7c8ba");
+    text("僅供傳統文化研究及娛樂參考",540,1600,26,"#b7c8ba");
+    text("GOLF CHAN  ·  PROFESSIONAL V2.0",540,1670,22,"#e5c58d");
+    $("reportPreview").src=canvas.toDataURL("image/png");$("reportPreview").hidden=false;
+    canvas.toBlob(blob=>{if(blob)download(blob,"GC-name-report-V2.png");else msg("請長按報告圖片儲存。")},"image/png");
+  }catch(e){msg("此環境無法生成圖片，請改用文字報告。");manualReport()}
+};
+$("source").onclick=()=>download(new Blob([SOURCE],{type:"text/html;charset=utf-8"}),"index.html");
+$("year").textContent=new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"Asia/Hong_Kong"}).format(new Date());
+renderSettings();renderLibrary();renderHistory();renderCompare();
+if(historyError||configError)msg("本機儲存未能正常讀取，基本分析仍可使用。");
+</script>
+</body>
+</html>
